@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 	"strings"
@@ -105,7 +104,8 @@ func agentLoop(client *anthropic.Client, history []anthropic.MessageParam) []ant
 	if err != nil {
 		panic(err.Error())
 	}
-	content, _ := json.Marshal(message.Content)
-	fmt.Printf("%s\n", string(content))
+	for _, content := range message.Content {
+		fmt.Printf("%s\n", content.AsText().Text)
+	}
 	return append(history, message.ToParam())
 }
